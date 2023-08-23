@@ -1,5 +1,3 @@
-## Setup
-
 To use the Meta Names SDK in your project, you can import it like this:
 
 ```javascript
