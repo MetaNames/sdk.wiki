@@ -4,4 +4,4 @@ Please check out the following documentation:
 - [Setup the SDK](./setup)
 - [Domain](./domain)
 
-For more detailed documentation, please check out the [Auto generated documentation](https://metanames.github.io/sdk/)
+For more details, check out the [auto-generated documentation](https://metanames.github.io/sdk/)
