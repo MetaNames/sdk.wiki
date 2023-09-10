@@ -7,7 +7,7 @@ Minting a domain involves registering a new domain in the Meta Names system. You
 Mint a new domain without a parent:
 
 ```javascript
-const transactionResult = await metaNamesSdk.domainRepository.mint({
+const transactionResult = await metaNamesSdk.domainRepository.register({
   domain: 'randomName',
   to: 'recipientAddress',
 });
@@ -17,7 +17,7 @@ console.log(`Domain registration submitted: ${transactionResult}`);
 Mint a new domain with a parent domain:
 
 ```javascript
-const transactionResult = await metaNamesSdk.domainRepository.mint({
+const transactionResult = await metaNamesSdk.domainRepository.register({
   domain: 'subname',
   to: 'recipientAddress',
   parentDomain: 'parentDomainName',
