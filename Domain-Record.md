@@ -16,13 +16,14 @@ The following classes are available for domain records:
 - Twitter
 - Uri
 - Wallet
+- Avatar
 
 ## Minting a Domain Record
 
 Minting a domain record involves creating a new record associated with a domain. You need to provide the `class` and `data` fields for the new record. Here's how you can use the `mint` function to achieve this:
 
 ```javascript
-const transactionResult = await domain.recordRepository.mint({
+const transactionResult = await domain.recordRepository.create({
   class: RecordClassEnum.Wallet,
   data: 'data'
 });
