@@ -1,10 +1,10 @@
 The `domain` resource in the Meta Names SDK allows you to interact with domain-related functionalities, such as minting new domains and finding domain information.
 
-## Minting a Domain
+## Register a Domain
 
-Minting a domain involves registering a new domain in the Meta Names system. You can also specify a parent domain during minting. Here's how you can use the `mint` function to achieve this:
+Minting a domain involves registering a new domain in the Meta Names system. You can also specify a parent domain during the registration. Here's how you can use the `register` function to achieve this:
 
-Mint a new domain without a parent:
+Register a new domain without a parent:
 
 ```javascript
 const transactionResult = await metaNamesSdk.domainRepository.register({
@@ -14,7 +14,7 @@ const transactionResult = await metaNamesSdk.domainRepository.register({
 console.log(`Domain registration submitted: ${transactionResult}`);
 ```
 
-Mint a new domain with a parent domain:
+Register a new domain with a parent domain:
 
 ```javascript
 const transactionResult = await metaNamesSdk.domainRepository.register({
