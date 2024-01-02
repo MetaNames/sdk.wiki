@@ -1,9 +1,6 @@
-Welcome to the Meta Names SDK wiki!
+Welcome to the Meta Names SDK wiki! With this guide, you can integrate Meta Names with your applications.
 
-Integrate Meta Names with your applications using this guide.
-
-
-Please check out the following documentation:
+Please read the following documentation:
 - [Setup the SDK](./setup)
 - [Manage domains](./domain)
 - [Manage domain records](./Domain-Record)
