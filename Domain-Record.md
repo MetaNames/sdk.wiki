@@ -1,5 +1,3 @@
-The `domain record` resource in the Meta Names SDK allows you to manage domain records associated with a domain. A domain record contains information such as class and data, which can be utilized for various purposes.
-
 ## Domain Record Fields
 
 A domain record has the following fields:
@@ -23,38 +21,44 @@ The following classes are available for domain records:
 Minting a domain record involves creating a new record associated with a domain. You need to provide the `class` and `data` fields for the new record. Here's how you can use the `mint` function to achieve this:
 
 ```javascript
-const transactionResult = await domain.recordRepository.create({
+const { transactionHash, fetchResult } = await domain.recordRepository.create({
   class: RecordClassEnum.Wallet,
   data: 'data'
 });
-console.log(`Domain record mint submitted: ${transactionResult}`);
+console.log(`Transaction hash: ${transactionHash}`);
+const result = await fetchResult;
+console.log(`Domain record mint submitted: ${result}`);
 ```
 
 Replace `'RecordClassEnum.Wallet'` with the desired record class and `'data'` with the appropriate data for the record.
 
 ## Updating a Domain Record
 
-To update an existing domain record, you can use the `update` function. Please note that the record must already exist for the update to be successful. Here's how you can use the `update` function:
+To update an existing domain record, you can use the `update` function. Here's how you can use the `update` function:
 
 ```javascript
-const transactionResult = await domain.recordRepository.update({
+const { transactionHash, fetchResult } = await domain.recordRepository.update({
   class: RecordClassEnum.Wallet,
   data: 'newData'
 });
-console.log(`Domain record update submitted: ${transactionResult}`);
+console.log(`Transaction hash: ${transactionHash}`);
+const result = await fetchResult;
+console.log(`Domain record update submitted: ${result}`);
 ```
 
 Replace `'RecordClassEnum.Wallet'` with the class of the record you want to update and `'newData'` with the updated data for the record.
 
 ## Deleting a Domain Record
 
-Deleting an existing domain record can be achieved using the `delete` function. Just like updating, the record must exist for the deletion to be successful. Here's how you can use the `delete` function:
+Deleting an existing domain record can be achieved using the `delete` function. Here's how you can use the `delete` function:
 
 ```javascript
-const transactionResult = await domain.recordRepository.delete({
+const { transactionHash, fetchResult } = await domain.recordRepository.delete({
   class: RecordClassEnum.Wallet
 });
-console.log(`Domain record delete submitted: ${transactionResult}`);
+console.log(`Transaction hash: ${transactionHash}`);
+const result = await fetchResult;
+console.log(`Domain record delete submitted: ${result}`);
 ```
 
 Replace `'RecordClassEnum.Wallet'` with the class of the record you want to delete.
@@ -65,24 +69,30 @@ Here's an example of how you can use these functionalities together:
 
 ```javascript
 // Mint a new domain record
-const mintTransactionResult = await domain.recordRepository.mint({
+const { transactionHash: mintTransactionHash, fetchResult: mintFetchResult } = await domain.recordRepository.mint({
   class: RecordClassEnum.Uri,
   data: 'website'
 });
-console.log(`Domain record mint submitted: ${mintTransactionResult}`);
+console.log(`Transaction hash: ${mintTransactionHash}`);
+const mintResult = await mintFetchResult;
+console.log(`Domain record mint submitted: ${mintResult}`);
 
 // Update the existing domain record
-const updateTransactionResult = await domain.recordRepository.update({
+const { transactionHash: updateTransactionHash, fetchResult: updateFetchResult } = await domain.recordRepository.update({
   class: RecordClassEnum.Uri,
   data: 'new-website'
 });
-console.log(`Domain record update submitted: ${updateTransactionResult}`);
+console.log(`Transaction hash: ${updateTransactionHash}`);
+const updateResult = await updateFetchResult;
+console.log(`Domain record update submitted: ${updateResult}`);
 
 // Delete the existing domain record
-const deleteTransactionResult = await domain.recordRepository.delete({
+const { transactionHash: deleteTransactionHash, fetchResult: deleteFetchResult } = await domain.recordRepository.delete({
   class: RecordClassEnum.Uri
 });
-console.log(`Domain record delete submitted: ${deleteTransactionResult}`);
+console.log(`Transaction hash: ${deleteTransactionHash}`);
+const deleteResult = await deleteFetchResult;
+console.log(`Domain record delete submitted: ${deleteResult}`);
 ```
 
 Replace `'RecordClassEnum.Uri'`, `'website'`, and `'new-website'` with your actual values.
