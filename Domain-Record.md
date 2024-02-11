@@ -21,7 +21,7 @@ The following classes are available for domain records:
 Minting a domain record involves creating a new record associated with a domain. You need to provide the `class` and `data` fields for the new record. Here's how you can use the `mint` function to achieve this:
 
 ```javascript
-const { transactionHash, fetchResult } = await domain.recordRepository.create({
+const { transactionHash, fetchResult } = await domain.getRecordRepository(metaNamesSdk).create({
   class: RecordClassEnum.Wallet,
   data: 'data'
 });
@@ -37,7 +37,7 @@ Replace `'RecordClassEnum.Wallet'` with the desired record class and `'data'` wi
 To update an existing domain record, you can use the `update` function. Here's how you can use the `update` function:
 
 ```javascript
-const { transactionHash, fetchResult } = await domain.recordRepository.update({
+const { transactionHash, fetchResult } = await domain.getRecordRepository(metaNamesSdk).update({
   class: RecordClassEnum.Wallet,
   data: 'newData'
 });
@@ -53,7 +53,7 @@ Replace `'RecordClassEnum.Wallet'` with the class of the record you want to upda
 Deleting an existing domain record can be achieved using the `delete` function. Here's how you can use the `delete` function:
 
 ```javascript
-const { transactionHash, fetchResult } = await domain.recordRepository.delete({
+const { transactionHash, fetchResult } = await domain.getRecordRepository(metaNamesSdk).delete({
   class: RecordClassEnum.Wallet
 });
 console.log(`Transaction hash: ${transactionHash}`);
@@ -69,7 +69,7 @@ Here's an example of how you can use these functionalities together:
 
 ```javascript
 // Mint a new domain record
-const { transactionHash: mintTransactionHash, fetchResult: mintFetchResult } = await domain.recordRepository.mint({
+const { transactionHash: mintTransactionHash, fetchResult: mintFetchResult } = await domain.getRecordRepository(metaNamesSdk).mint({
   class: RecordClassEnum.Uri,
   data: 'website'
 });
@@ -78,7 +78,7 @@ const mintResult = await mintFetchResult;
 console.log(`Domain record mint submitted: ${mintResult}`);
 
 // Update the existing domain record
-const { transactionHash: updateTransactionHash, fetchResult: updateFetchResult } = await domain.recordRepository.update({
+const { transactionHash: updateTransactionHash, fetchResult: updateFetchResult } = await domain.getRecordRepository(metaNamesSdk).update({
   class: RecordClassEnum.Uri,
   data: 'new-website'
 });
@@ -87,7 +87,7 @@ const updateResult = await updateFetchResult;
 console.log(`Domain record update submitted: ${updateResult}`);
 
 // Delete the existing domain record
-const { transactionHash: deleteTransactionHash, fetchResult: deleteFetchResult } = await domain.recordRepository.delete({
+const { transactionHash: deleteTransactionHash, fetchResult: deleteFetchResult } = await domain.getRecordRepository(metaNamesSdk).delete({
   class: RecordClassEnum.Uri
 });
 console.log(`Transaction hash: ${deleteTransactionHash}`);
